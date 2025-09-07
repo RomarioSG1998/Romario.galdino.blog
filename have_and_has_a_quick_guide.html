@@ -1,0 +1,748 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🚀 Have & Has Master - Guia Interativo Épico!</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: #333;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        header {
+            text-align: center;
+            padding: 40px 20px;
+            background: linear-gradient(45deg, #ff6b6b, #4ecdc4, #45b7d1, #96ceb4);
+            background-size: 400% 400%;
+            animation: gradientShift 8s ease infinite;
+            color: white;
+            border-radius: 20px;
+            margin-bottom: 30px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+        }
+        
+        @keyframes gradientShift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+        
+        .hero-title {
+            font-size: 3.5rem;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+            animation: bounce 2s infinite;
+        }
+        
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% { transform: translateY(0); }
+            40% { transform: translateY(-10px); }
+            60% { transform: translateY(-5px); }
+        }
+        
+        .progress-bar {
+            width: 100%;
+            height: 8px;
+            background: rgba(255,255,255,0.3);
+            border-radius: 10px;
+            margin: 20px 0;
+            overflow: hidden;
+        }
+        
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #ff6b6b, #4ecdc4);
+            width: 0%;
+            border-radius: 10px;
+            transition: width 0.5s ease;
+        }
+        
+        .section {
+            margin: 30px 0;
+            padding: 30px;
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 20px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.1);
+            backdrop-filter: blur(10px);
+            transform: translateY(50px);
+            opacity: 0;
+            animation: slideInUp 0.8s ease forwards;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+            transition: left 0.5s;
+        }
+        
+        .section:hover::before {
+            left: 100%;
+        }
+        
+        @keyframes slideInUp {
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+        
+        .section h2 {
+            color: #667eea;
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+            text-align: center;
+            position: relative;
+        }
+        
+        .section h2::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100px;
+            height: 4px;
+            background: linear-gradient(90deg, #ff6b6b, #4ecdc4);
+            border-radius: 2px;
+        }
+        
+        .interactive-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+        }
+        
+        .interactive-table th {
+            background: linear-gradient(45deg, #667eea, #764ba2);
+            color: white;
+            padding: 20px;
+            font-size: 1.2rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        
+        .interactive-table td {
+            padding: 20px;
+            text-align: center;
+            font-size: 1.1rem;
+            background: white;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+        
+        .interactive-table tr:nth-child(even) td {
+            background: #f8f9ff;
+        }
+        
+        .interactive-table td:hover {
+            background: #e3f2fd;
+            transform: scale(1.05);
+            cursor: pointer;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+        
+        .example-box {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 25px;
+            border-radius: 15px;
+            margin: 20px 0;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .example-box::before {
+            content: '💡';
+            position: absolute;
+            top: -10px;
+            right: 20px;
+            font-size: 3rem;
+            opacity: 0.3;
+        }
+        
+        .quiz-container {
+            background: linear-gradient(135deg, #ff9a56 0%, #ff6b95 100%);
+            padding: 30px;
+            border-radius: 20px;
+            margin: 25px 0;
+            box-shadow: 0 15px 30px rgba(0,0,0,0.2);
+            color: white;
+        }
+        
+        .quiz-container h3 {
+            font-size: 1.8rem;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+        
+        .quiz-question {
+            font-size: 1.3rem;
+            margin-bottom: 20px;
+            text-align: center;
+            font-weight: bold;
+        }
+        
+        .quiz-options {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            flex-wrap: wrap;
+            margin-bottom: 20px;
+        }
+        
+        .quiz-btn {
+            background: rgba(255,255,255,0.2);
+            color: white;
+            border: 2px solid rgba(255,255,255,0.5);
+            padding: 15px 30px;
+            border-radius: 50px;
+            cursor: pointer;
+            font-size: 1.1rem;
+            font-weight: bold;
+            transition: all 0.3s ease;
+            backdrop-filter: blur(10px);
+        }
+        
+        .quiz-btn:hover {
+            background: rgba(255,255,255,0.3);
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+        }
+        
+        .quiz-btn.correct {
+            background: #4CAF50;
+            animation: correctPulse 0.5s ease;
+        }
+        
+        .quiz-btn.incorrect {
+            background: #f44336;
+            animation: shake 0.5s ease;
+        }
+        
+        @keyframes correctPulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+            100% { transform: scale(1); }
+        }
+        
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-10px); }
+            75% { transform: translateX(10px); }
+        }
+        
+        .result {
+            margin-top: 20px;
+            font-size: 1.3rem;
+            font-weight: bold;
+            text-align: center;
+            min-height: 50px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .fun-fact {
+            background: linear-gradient(45deg, #FFD700, #FFA500);
+            padding: 25px;
+            border-radius: 15px;
+            margin: 25px 0;
+            box-shadow: 0 10px 25px rgba(255, 193, 7, 0.3);
+            position: relative;
+            animation: glow 3s ease-in-out infinite alternate;
+        }
+        
+        @keyframes glow {
+            from { box-shadow: 0 10px 25px rgba(255, 193, 7, 0.3); }
+            to { box-shadow: 0 15px 35px rgba(255, 193, 7, 0.6); }
+        }
+        
+        .fun-fact::before {
+            content: '🎯';
+            position: absolute;
+            top: -15px;
+            left: 20px;
+            font-size: 2.5rem;
+            background: white;
+            border-radius: 50%;
+            width: 60px;
+            height: 60px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+        
+        .score-tracker {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background: rgba(255,255,255,0.9);
+            padding: 20px;
+            border-radius: 15px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+            min-width: 200px;
+        }
+        
+        .score-tracker h3 {
+            color: #667eea;
+            margin-bottom: 10px;
+            text-align: center;
+        }
+        
+        .score-display {
+            font-size: 1.5rem;
+            font-weight: bold;
+            text-align: center;
+            color: #ff6b6b;
+        }
+        
+        .celebration {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 2000;
+        }
+        
+        .confetti {
+            position: absolute;
+            width: 10px;
+            height: 10px;
+            background: #ff6b6b;
+            animation: confetti-fall 3s linear infinite;
+        }
+        
+        @keyframes confetti-fall {
+            0% {
+                transform: translateY(-100vh) rotate(0deg);
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(100vh) rotate(360deg);
+                opacity: 0;
+            }
+        }
+        
+        .grammar-game {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 30px;
+            border-radius: 20px;
+            margin: 30px 0;
+            color: white;
+            text-align: center;
+        }
+        
+        .word-slot {
+            display: inline-block;
+            min-width: 100px;
+            padding: 10px 20px;
+            margin: 0 10px;
+            background: rgba(255,255,255,0.2);
+            border: 2px dashed rgba(255,255,255,0.5);
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .word-slot:hover {
+            background: rgba(255,255,255,0.3);
+            transform: scale(1.1);
+        }
+        
+        .word-options {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-top: 20px;
+            flex-wrap: wrap;
+        }
+        
+        .word-option {
+            background: rgba(255,255,255,0.9);
+            color: #667eea;
+            padding: 10px 20px;
+            border-radius: 25px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: all 0.3s ease;
+            user-select: none;
+        }
+        
+        .word-option:hover {
+            background: white;
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+        
+        .word-option.used {
+            opacity: 0.5;
+            pointer-events: none;
+        }
+        
+        footer {
+            text-align: center;
+            padding: 30px;
+            background: linear-gradient(45deg, #667eea, #764ba2);
+            color: white;
+            border-radius: 20px;
+            margin-top: 50px;
+            box-shadow: 0 15px 30px rgba(0,0,0,0.2);
+        }
+        
+        @media (max-width: 768px) {
+            .hero-title { font-size: 2.5rem; }
+            .section h2 { font-size: 2rem; }
+            .quiz-options { flex-direction: column; align-items: center; }
+            .score-tracker { position: relative; margin: 20px 0; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1 class="hero-title">🚀 Have & Has Master 🎯</h1>
+            <p style="font-size: 1.3rem; margin-bottom: 20px;">Prepare-se para uma jornada épica pela gramática inglesa! Domine "have" e "has" como um verdadeiro mestre!</p>
+            <div class="progress-bar">
+                <div class="progress-fill" id="progressFill"></div>
+            </div>
+        </header>
+
+        <div class="score-tracker">
+            <h3>🏆 Sua Pontuação</h3>
+            <div class="score-display" id="scoreDisplay">0 / 0</div>
+            <div style="margin-top: 10px; font-size: 0.9rem;">
+                <span id="accuracy">0%</span> precisão
+            </div>
+        </div>
+
+        <div class="section">
+            <h2>🎯 Introdução: O Poder do "Have" e "Has"</h2>
+            <p style="font-size: 1.2rem; text-align: center; margin-bottom: 30px;">
+                "Have" e "has" são os super-heróis da gramática inglesa! Eles podem ser protagonistas (verbo principal) ou coadjuvantes (verbo auxiliar).
+            </p>
+            
+            <div class="fun-fact">
+                <h3>🌟 Regra de Ouro</h3>
+                <p><strong>HAS:</strong> Apenas para he, she, it (terceira pessoa do singular)</p>
+                <p><strong>HAVE:</strong> Para todos os outros (I, you, we, they)</p>
+            </div>
+            
+            <table class="interactive-table">
+                <thead>
+                    <tr>
+                        <th>👤 Sujeito</th>
+                        <th>✅ Afirmativa</th>
+                        <th>❌ Negativa</th>
+                        <th>❓ Interrogativa</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>I/You/We/They</strong></td>
+                        <td>have</td>
+                        <td>don't have</td>
+                        <td>Do ... have?</td>
+                    </tr>
+                    <tr>
+                        <td><strong>He/She/It</strong></td>
+                        <td>has</td>
+                        <td>doesn't have</td>
+                        <td>Does ... have?</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <div class="section">
+            <h2>💪 "Have/Has" como Verbo Principal</h2>
+            <p style="text-align: center; font-size: 1.1rem; margin-bottom: 25px;">
+                Quando significam "ter" ou "possuir", são os protagonistas da frase!
+            </p>
+            
+            <div class="example-box">
+                <h3>📚 Exemplos Épicos:</h3>
+                <p>• I <strong>have</strong> a dream! (Eu tenho um sonho!)</p>
+                <p>• She <strong>has</strong> amazing talents. (Ela tem talentos incríveis.)</p>
+                <p>• They <strong>don't have</strong> time. (Eles não têm tempo.)</p>
+                <p>• <strong>Does</strong> he <strong>have</strong> a car? (Ele tem um carro?)</p>
+            </div>
+
+            <div class="quiz-container">
+                <h3>🎮 Quiz Interativo #1</h3>
+                <p class="quiz-question">Complete: "My sister _____ three beautiful cats."</p>
+                <div class="quiz-options">
+                    <button class="quiz-btn" onclick="checkAnswer(this, 'has', 1, true)">has</button>
+                    <button class="quiz-btn" onclick="checkAnswer(this, 'have', 1, false)">have</button>
+                </div>
+                <div class="result" id="result1"></div>
+            </div>
+        </div>
+
+        <div class="section">
+            <h2>🎭 "Have/Has" como Verbo Auxiliar</h2>
+            <p style="text-align: center; font-size: 1.1rem; margin-bottom: 25px;">
+                Agora eles são os assistentes mágicos que criam tempos perfeitos!
+            </p>
+
+            <div class="example-box">
+                <h3>🔮 Present Perfect - A Magia do Tempo</h3>
+                <p><strong>Fórmula:</strong> have/has + past participle</p>
+                <p>• I <strong>have</strong> traveled to Japan. (Eu viajei/tenho viajado para o Japão.)</p>
+                <p>• She <strong>has</strong> finished her homework. (Ela terminou/tem terminado a lição de casa.)</p>
+                <p>• We <strong>have been</strong> studying English. (Nós temos estudado inglês.)</p>
+            </div>
+
+            <div class="grammar-game">
+                <h3>🎯 Jogo Gramatical: Complete a Frase</h3>
+                <p style="font-size: 1.2rem; margin-bottom: 20px;">
+                    "He <span class="word-slot" id="slot1" onclick="selectSlot(this)">___</span> lived here for 10 years."
+                </p>
+                <div class="word-options">
+                    <span class="word-option" onclick="placeWord(this, 'has')">has</span>
+                    <span class="word-option" onclick="placeWord(this, 'have')">have</span>
+                </div>
+                <div class="result" id="gameResult1"></div>
+            </div>
+
+            <div class="quiz-container">
+                <h3>🎮 Quiz Interativo #2</h3>
+                <p class="quiz-question">"They _____ been waiting for two hours." Qual é correto?</p>
+                <div class="quiz-options">
+                    <button class="quiz-btn" onclick="checkAnswer(this, 'have', 2, true)">have</button>
+                    <button class="quiz-btn" onclick="checkAnswer(this, 'has', 2, false)">has</button>
+                </div>
+                <div class="result" id="result2"></div>
+            </div>
+        </div>
+
+        <div class="section">
+            <h2>🌟 Outros Tempos Verbais Épicos</h2>
+            
+            <div class="example-box">
+                <h3>⏰ Past Perfect</h3>
+                <p><strong>Fórmula:</strong> had + past participle</p>
+                <p>• I <strong>had</strong> finished before you arrived. (Eu tinha terminado antes de você chegar.)</p>
+            </div>
+
+            <div class="example-box">
+                <h3>🔮 Future Perfect</h3>
+                <p><strong>Fórmula:</strong> will have + past participle</p>
+                <p>• By next year, I <strong>will have</strong> graduated. (No próximo ano, eu terei me formado.)</p>
+            </div>
+
+            <div class="quiz-container">
+                <h3>🎮 Quiz Final - Desafio Supremo!</h3>
+                <p class="quiz-question">"She _____ already eaten when I called." Qual tempo verbal?</p>
+                <div class="quiz-options">
+                    <button class="quiz-btn" onclick="checkAnswer(this, 'had', 3, true)">had</button>
+                    <button class="quiz-btn" onclick="checkAnswer(this, 'has', 3, false)">has</button>
+                    <button class="quiz-btn" onclick="checkAnswer(this, 'have', 3, false)">have</button>
+                </div>
+                <div class="result" id="result3"></div>
+            </div>
+        </div>
+
+        <div class="section">
+            <h2>🎉 Dicas de Mestre para Dominar Tudo!</h2>
+            
+            <div class="fun-fact">
+                <h3>🧠 Truques Mentais Poderosos:</h3>
+                <p>• <strong>Lembre-se:</strong> "Has" rima com "gas" - ambos para "ele/ela/isso"!</p>
+                <p>• <strong>Pratique:</strong> Crie frases sobre sua vida diária</p>
+                <p>• <strong>Escute:</strong> Músicas em inglês têm muitos exemplos</p>
+                <p>• <strong>Fale:</strong> Use "have/has" em conversas reais</p>
+            </div>
+
+            <div class="grammar-game">
+                <h3>🎪 Último Desafio: Correção Rápida</h3>
+                <p>Encontre e corrija os erros:</p>
+                <p style="background: rgba(255,255,255,0.2); padding: 15px; border-radius: 10px; margin: 15px 0;">
+                    "I has a dog. She have been here yesterday. They has got a problem."
+                </p>
+                <button class="quiz-btn" onclick="showCorrections()" style="margin-top: 15px;">Mostrar Correções</button>
+                <div class="result" id="corrections"></div>
+            </div>
+        </div>
+
+        <footer>
+            <h2>🏆 Parabéns, Mestre da Gramática!</h2>
+            <p>Você completou a jornada épica de "Have" e "Has"! Continue praticando e se tornará imbatível no inglês! 🌟</p>
+            <p style="margin-top: 15px; font-size: 0.9rem;">
+                Criado com ❤️ e muita criatividade para tornar o aprendizado inesquecível!
+            </p>
+        </footer>
+    </div>
+
+    <div class="celebration" id="celebration"></div>
+
+    <script>
+        let score = 0;
+        let totalQuestions = 0;
+        let currentSlot = null;
+        
+        function updateProgress() {
+            const progress = (totalQuestions / 5) * 100;
+            document.getElementById('progressFill').style.width = progress + '%';
+        }
+        
+        function updateScore() {
+            document.getElementById('scoreDisplay').textContent = `${score} / ${totalQuestions}`;
+            const accuracy = totalQuestions > 0 ? Math.round((score / totalQuestions) * 100) : 0;
+            document.getElementById('accuracy').textContent = accuracy + '%';
+        }
+        
+        function checkAnswer(button, userAnswer, questionNum, isCorrect) {
+            totalQuestions++;
+            const allButtons = button.parentNode.querySelectorAll('.quiz-btn');
+            const resultDiv = document.getElementById('result' + questionNum);
+            
+            // Disable all buttons
+            allButtons.forEach(btn => btn.disabled = true);
+            
+            if (isCorrect) {
+                score++;
+                button.classList.add('correct');
+                resultDiv.innerHTML = '🎉 Perfeito! Você é um gênio da gramática! 🌟';
+                resultDiv.style.color = '#4CAF50';
+                createConfetti();
+            } else {
+                button.classList.add('incorrect');
+                resultDiv.innerHTML = '💪 Quase lá! Lembre-se da regra: "has" só para he/she/it! 😊';
+                resultDiv.style.color = '#f44336';
+            }
+            
+            updateScore();
+            updateProgress();
+            
+            // Show correct answer after 2 seconds
+            setTimeout(() => {
+                allButtons.forEach(btn => {
+                    if (btn.textContent === getCorrectAnswer(questionNum)) {
+                        btn.classList.add('correct');
+                    }
+                });
+            }, 1000);
+        }
+        
+        function getCorrectAnswer(questionNum) {
+            const answers = {1: 'has', 2: 'have', 3: 'had'};
+            return answers[questionNum];
+        }
+        
+        function selectSlot(slot) {
+            if (currentSlot) {
+                currentSlot.style.background = 'rgba(255,255,255,0.2)';
+            }
+            currentSlot = slot;
+            slot.style.background = 'rgba(255,255,255,0.5)';
+        }
+        
+        function placeWord(wordElement, word) {
+            if (currentSlot && !wordElement.classList.contains('used')) {
+                currentSlot.textContent = word;
+                wordElement.classList.add('used');
+                
+                const resultDiv = document.getElementById('gameResult1');
+                if (word === 'has') {
+                    resultDiv.innerHTML = '🎯 Excelente! "Has" está correto para "he"! 🌟';
+                    resultDiv.style.color = '#4CAF50';
+                    createConfetti();
+                } else {
+                    resultDiv.innerHTML = '🤔 Ops! Para "he" usamos "has", não "have"! 💡';
+                    resultDiv.style.color = '#ff9800';
+                }
+                
+                currentSlot.style.background = 'rgba(255,255,255,0.2)';
+                currentSlot = null;
+            }
+        }
+        
+        function showCorrections() {
+            const correctionsDiv = document.getElementById('corrections');
+            correctionsDiv.innerHTML = `
+                <div style="text-align: left; background: rgba(255,255,255,0.3); padding: 20px; border-radius: 10px; margin-top: 15px;">
+                    <h4>✅ Correções:</h4>
+                    <p>• <strike>"I has a dog"</strike> → <strong>"I have a dog"</strong></p>
+                    <p>• <strike>"She have been here"</strike> → <strong>"She has been here"</strong></p>
+                    <p>• <strike>"They has got"</strike> → <strong>"They have got"</strong></p>
+                    <br>
+                    <p>🎯 <strong>Lembre-se:</strong> "Has" só para he/she/it!</p>
+                </div>
+            `;
+        }
+        
+        function createConfetti() {
+            const celebration = document.getElementById('celebration');
+            const colors = ['#ff6b6b', '#4ecdc4', '#45b7d1', '#96ceb4', '#ffa726'];
+            
+            for (let i = 0; i < 50; i++) {
+                const confetti = document.createElement('div');
+                confetti.className = 'confetti';
+                confetti.style.left = Math.random() * 100 + '%';
+                confetti.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+                confetti.style.animationDelay = Math.random() * 3 + 's';
+                confetti.style.animationDuration = (Math.random() * 2 + 1) + 's';
+                celebration.appendChild(confetti);
+                
+                // Remove confetti after animation
+                setTimeout(() => {
+                    confetti.remove();
+                }, 4000);
+            }
+        }
+        
+        // Initialize
+        updateScore();
+        updateProgress();
+        
+        // Add some interactive hover effects to table cells
+        document.addEventListener('DOMContentLoaded', function() {
+            const tableCells = document.querySelectorAll('.interactive-table td');
+            tableCells.forEach(cell => {
+                cell.addEventListener('click', function() {
+                    const text = this.textContent;
+                    navigator.clipboard.writeText(text).then(() => {
+                        const originalText = this.textContent;
+                        this.textContent = 'Copiado! ✅';
+                        setTimeout(() => {
+                            this.textContent = originalText;
+                        }, 1000);
+                    });
+                });
+            });
+        });
+    </script>
+</body>
+</html>
